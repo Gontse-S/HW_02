@@ -12,7 +12,7 @@ namespace HW_02.Models
         public string FullName { get; set; }
         public string PhoneNumber { get; set; }
 
-        // Pet detail
+        // Pet details
         public string PetName { get; set; }
         public string Type { get; set; }
         public string Breed { get; set; }
