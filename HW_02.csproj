@@ -125,10 +125,13 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Models\DefaultDataService.cs" />
     <Compile Include="Models\Pet.cs" />
+    <Compile Include="Models\PetPost.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\Animal.css" />
     <Content Include="Content\bootstrap-grid.css" />
     <Content Include="Content\bootstrap-grid.min.css" />
     <Content Include="Content\bootstrap-grid.rtl.css" />
@@ -185,6 +188,7 @@
     <Content Include="Views\Adoptpet\PostPet.cshtml" />
     <Content Include="Views\Adoptpet\Donations.cshtml" />
     <Content Include="Views\Adoptpet\HomePage.cshtml" />
+    <Content Include="Views\Adoptpet\Adoption.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

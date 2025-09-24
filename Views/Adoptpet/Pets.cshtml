@@ -1,8 +1,93 @@
-﻿@model HW_02.Models.Pet
+﻿@model IEnumerable<HW_02.Models.Pet>
 
 @{
     ViewBag.Title = "Pets";
 }
 
-<h2>Pets</h2>
+<h2 class="text-center">Available Pets</h2>
 
+<link href="~/Content/Animal.css" rel="stylesheet" type="text/css" />
+
+<!-- Search Filters -->
+<form method="get" action="@Url.Action("Pets", "Adoptpet")" class="mb-4">
+    <div class="row">
+        <!-- Type Dropdown -->
+        <div class="col-md-3">
+            <label>Type</label>
+            <select id="typeDropdown" name="type" class="form-control">
+                <option value="">-- Select Type --</option>
+                @foreach (var t in ViewBag.Types as List<string>)
+                {
+                    <option value="@t" @(Request.QueryString["type"] == t ? "selected" : "")>@t</option>
+                }
+            </select>
+        </div>
+
+        <!-- Breed Dropdown -->
+        <div class="col-md-3">
+            <label>Breed</label>
+            <select id="breedDropdown" name="breed" class="form-control">
+                <option value="">-- Select Breed --</option>
+                @foreach (var b in ViewBag.Breeds as List<string>)
+                {
+                    <option value="@b" @(Request.QueryString["breed"] == b ? "selected" : "")>@b</option>
+                }
+            </select>
+        </div>
+
+        <!-- Location Dropdown -->
+        <div class="col-md-3">
+            <label>Location</label>
+            <select name="location" class="form-control">
+                <option value="">-- Select Location --</option>
+                @foreach (var l in ViewBag.Locations as List<string>)
+                {
+                    <option value="@l" @(Request.QueryString["location"] == l ? "selected" : "")>@l</option>
+                }
+            </select>
+        </div>
+
+        <!-- Buttons -->
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary me-2">Search</button>
+            <a href="@Url.Action("ClearPets", "Adoptpet")" class="btn btn-secondary">Clear</a>
+        </div>
+    </div>
+</form>
+
+
+<!-- Pet Cards -->
+<div class="row">
+
+    @foreach (var pet in Model)
+    {
+        <div class="col-md-4">
+            <div class="card pet-info-card">
+                <!-- Pet Image -->
+                <div class="pet-card">
+                    <img src="@Url.Action("GetPetImage", "Adoptpet", new { id = pet.PetID })" alt="@pet.PetName" />
+                </div>
+
+                <h3>@pet.PetName (@pet.Gender)</h3>
+                <p><strong>Type:</strong> @pet.Type</p>
+                <p><strong>Breed:</strong> @pet.Breed</p>
+                <p><strong>Location:</strong> @pet.Location</p>
+                <p><strong>Age:</strong> @pet.Age years</p>
+                <p><strong>Weight:</strong> @pet.Weight kg</p>
+                <p><strong>Pet Story:</strong> @pet.PetStory</p>
+                <p><strong>Posted By:</strong> @pet.PostedBy</p>
+                <p>
+                    <strong>Status:</strong>
+                    <span style="color:@(pet.Availability == "Available" ? "green" : "red")">
+                        @pet.Availability
+                    </span>
+                </p>
+                @if (pet.Availability != "Adopted")
+                {
+                    <a class="btn btn-success" href="@Url.Action("Adoption", "Adoptpet")">View</a>
+                }
+
+            </div>
+        </div>
+    }
+</div>

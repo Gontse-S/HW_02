@@ -1,8 +1,30 @@
-﻿@model HW_02.Models.Pet
+﻿@model IEnumerable <HW_02.Models.Pet>
 
 @{
     ViewBag.Title = "HomePage";
 }
 
 <h2>HomePage</h2>
+<div class="text-center">
+    <h1 style="font-family: 'Caveat', cursive; font-size: 3em;">
+        Adopt Love,<br /> foster happiness.
+    </h1>
 
+    <p>Pets Homed: <strong>@ViewBag.TotalPets</strong></p>
+
+    <ul style="list-style: none; padding: 0;">
+        @foreach (var pet in Model)
+        {
+            <li>@pet.PetName has been adopted!</li>
+        }
+    </ul>
+
+    <p>
+        <a href="@Url.Action("Pets", "Adoptpet")" class="btn btn-warning"
+           style="border-radius: 20px; padding: 10px 20px; font-weight: bold;">
+            View Pets
+        </a>
+    </p>
+
+    <img src="~/Content/Images/CuddleCrew.png" alt="Happy Dog" style="max-width: 200px;" />
+</div>

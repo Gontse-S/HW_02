@@ -1,4 +1,4 @@
-﻿@model HW_02.Models.Pet
+﻿@model HW_02.Models.PetPost
 
 @{
     ViewBag.Title = "PostPet";
@@ -6,3 +6,181 @@
 
 <h2>PostPet</h2>
 
+@using (Html.BeginForm("PostPet", "Adoptpet", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="postpet-container">
+
+        <!-- USER DETAILS -->
+        <div class="section">
+            <h3 class="section-title">Your Details</h3>
+
+            <div class="form-group">
+                <label for="FullName">Full Name</label>
+                @Html.DropDownListFor(m => m.FullName,
+                    new SelectList(Model.FullNames, Model.FullName),
+                    "-- Select Name --",
+                    new { @class = "form-control", id = "FullNameDropdown" })
+            </div>
+
+            <div class="form-group">
+                <label for="PhoneNumber">Phone Number</label>
+                @Html.DropDownListFor(m => m.PhoneNumber,
+                    new SelectList(Model.PhoneNumbers ?? new List<string>(), Model.PhoneNumber),
+                    "-- Select Phone --",
+                    new { @class = "form-control", id = "PhoneDropdown" })
+            </div>
+        </div>
+
+        <!-- PET DETAILS -->
+        <div class="section">
+            <h3 class="section-title">Pet Details</h3>
+
+            <div class="form-group">
+                <label for="PetName">Pet Name</label>
+                @Html.TextBoxFor(m => m.PetName, new { @class = "form-control" })
+            </div>
+
+            <div class="form-group">
+                <label for="Age">Age</label>
+                @Html.TextBoxFor(m => m.Age, new { @class = "form-control", type = "number" })
+            </div>
+
+            <div class="form-group">
+                <label for="Type">Type</label>
+                @Html.DropDownListFor(m => m.Type,
+                    new SelectList(Model.Types, Model.Type),
+                    "-- Select Type --",
+                    new { @class = "form-control", id = "TypeDropdown" })
+            </div>
+
+            <div class="form-group">
+                <label for="Weight">Weight</label>
+                @Html.TextBoxFor(m => m.Weight, new { @class = "form-control", type = "number", step = "0.1" })
+            </div>
+
+            <div class="form-group">
+                <label for="Breed">Breed</label>
+                @Html.DropDownListFor(m => m.Breed,
+                    new SelectList(Model.Breeds ?? new List<string>(), Model.Breed),
+                    "-- Select Breed --",
+                    new { @class = "form-control", id = "BreedDropdown" })
+            </div>
+
+            <div class="form-group">
+                <label for="Gender">Gender</label>
+                @Html.DropDownListFor(m => m.Gender,
+                    new SelectList(Model.Genders, Model.Gender),
+                    "-- Select Gender --",
+                    new { @class = "form-control" })
+            </div>
+
+            <div class="form-group">
+                <label for="Location">Location</label>
+                @Html.DropDownListFor(m => m.Location,
+                    new SelectList(Model.Locations, Model.Location),
+                    "-- Select Location --",
+                    new { @class = "form-control" })
+            </div>
+
+            <div class="form-group">
+                <label for="ImageFile">Upload Image</label>
+                <input type="file" name="ImageFile" class="form-control" />
+            </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="form-actions">
+            <input type="submit" value="Post" class="btn-post" />
+        </div>
+    </div>
+}
+
+@section scripts {
+    <script>
+    $(function () {
+        // Make sure jQuery loaded REDONE
+        if (typeof $ === 'undefined') {
+            console.error('jQuery is not loaded. The phone cascade will not work.');
+            return;
+        }
+
+        function loadPhones(fullName) {
+            var phoneDropdown = $("#PhoneDropdown");
+            phoneDropdown.empty();
+            phoneDropdown.append($("<option>").val("").text("-- Select Phone --"));
+
+            if (!fullName) {
+                // nothing selected -> keep just the placeholder
+                return;
+            }
+
+            $.getJSON('@Url.Action("GetPhoneNumbers", "Adoptpet")', { fullName: fullName })
+                .done(function (data) {
+                    if (!data || data.length === 0) {
+                        phoneDropdown.append($("<option>").val("").text("No phone numbers found"));
+                        return;
+                    }
+                    $.each(data, function (i, phone) {
+                        phoneDropdown.append($("<option>").val(phone).text(phone));
+                    });
+                })
+                .fail(function (jqXHR, textStatus, errorThrown) {
+                    console.error("Error loading phone numbers:", textStatus, errorThrown);
+                    phoneDropdown.append($("<option>").val("").text("Error loading phones"));
+                });
+        }
+
+        // When the name changes
+        $("#FullNameDropdown").on("change", function () {
+            loadPhones($(this).val());
+        });
+
+        // If a name is already selected (postback/validation fail), load its phones on page load
+        var initialName = $("#FullNameDropdown").val();
+        if (initialName) {
+            loadPhones(initialName);
+        }
+
+    function loadBreeds(type) {
+      var $breed = $("#BreedDropdown");
+      $breed.empty().append($("<option>").val("").text("-- Select Breed --"));
+      $breed.prop('disabled', true);
+
+      if (!type) {
+        // nothing selected -> keep disabled
+        return;
+      }
+
+      $.getJSON('@Url.Action("GetBreedsByType", "Adoptpet")', { type: type })
+        .done(function (data) {
+          if (!data || data.length === 0) {
+            $breed.append($("<option>").val("").text("No breeds found"));
+            return;
+          }
+          $.each(data, function (i, b) {
+            $breed.append($("<option>").val(b).text(b));
+          });
+          $breed.prop('disabled', false);
+        })
+        .fail(function (jqXHR, textStatus, errorThrown) {
+          console.error("Failed to load breeds:", textStatus, errorThrown);
+          $breed.append($("<option>").val("").text("Error loading breeds"));
+        });
+    }
+
+    // wire change
+    $("#TypeDropdown").on("change", function () {
+      loadBreeds($(this).val());
+    });
+
+    // On page load, if a Type is already selected (validation fail / edit), load breeds
+    var initialType = $("#TypeDropdown").val();
+    if (initialType) {
+      loadBreeds(initialType);
+    } else {
+      $("#BreedDropdown").prop('disabled', true);
+    }
+  });
+   
+    </script>
+}
