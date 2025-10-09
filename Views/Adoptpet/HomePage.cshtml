@@ -1,30 +1,93 @@
-﻿@model IEnumerable <HW_02.Models.Pet>
+﻿@model IEnumerable<HW_02.Models.Pet>
 
 @{
     ViewBag.Title = "HomePage";
 }
+@{
+    ViewBag.Title = "HomePage";
+}
 
-<h2>HomePage</h2>
-<div class="text-center">
-    <h1 style="font-family: 'Caveat', cursive; font-size: 3em;">
-        Adopt Love,<br /> foster happiness.
+<div style="font-family: 'Caveat', cursive; padding: 20px;">
+
+    <!-- Main heading -->
+    <h1 style="text-align: center; font-size: 3.5em; margin-bottom: 10px;">
+        Adopt Love,
+    </h1>
+    <h1 style="text-align: center; font-size: 3.5em; margin-bottom: 30px;">
+        foster happiness.
     </h1>
 
-    <p>Pets Homed: <strong>@ViewBag.TotalPets</strong></p>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
 
-    <ul style="list-style: none; padding: 0;">
-        @foreach (var pet in Model)
-        {
-            <li>@pet.PetName has been adopted!</li>
-        }
-    </ul>
+        <!-- Left: Carousel + Pets Homed -->
+        <div style="flex: 1; max-width: 250px;">
 
-    <p>
-        <a href="@Url.Action("Pets", "Adoptpet")" class="btn btn-warning"
-           style="border-radius: 20px; padding: 10px 20px; font-weight: bold;">
-            View Pets
-        </a>
-    </p>
+            <!-- 🐾 Pastel Carousel -->
+            <div id="petCarousel" class="carousel slide mb-3" data-bs-ride="carousel" data-bs-interval="3000"
+                 style="border-radius: 15px; overflow: hidden; border: 3px solid #ffd6a5; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s;">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="~/Content/Images/family 1.jpg" class="d-block w-100" alt="Pet 1"
+                             style="border-radius: 15px; object-fit: cover; height: 180px;">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="~/Content/Images/family 2.jpg" class="d-block w-100" alt="Pet 2"
+                             style="border-radius: 15px; object-fit: cover; height: 180px;">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="~/Content/Images/family3.jpg" class="d-block w-100" alt="Pet 3"
+                             style="border-radius: 15px; object-fit: cover; height: 180px;">
+                    </div>
+                </div>
 
-    <img src="~/Content/Images/CuddleCrew.png" alt="Happy Dog" style="max-width: 200px;" />
+                <!-- Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#petCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(1);"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#petCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(1);"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+            <!-- 🏠 Pets Homed box -->
+            <div style="background: #fff; border: 2px solid black; border-radius: 15px; padding: 15px; font-size: 1.1em;">
+                <p style="margin: 0 0 10px 0; font-weight: bold;">
+                    Pets Homed <span style="color: orange; font-size: 1.2em;">@ViewBag.TotalPets</span>
+                </p>
+                <ul style="list-style: none; padding-left: 0; margin: 0; font-size: 0.9em;">
+                    @foreach (var pet in Model)
+                    {
+                        <li>
+                            <strong>@pet.PetName</strong> adopted by
+                            <span style="color: orange;">@pet.FullName</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- Center: Dog image -->
+        <div style="flex: 1; text-align: center;">
+            <img src="~/Content/Images/CuddleCrew.png" alt="Happy Dog"
+                 style="max-width: 300px; margin: 0 auto; display: block;" />
+        </div>
+
+        <!-- Right: What we do -->
+        <div style="flex: 1; max-width: 250px; font-size: 1.1em;">
+            <p style="color: orange; font-weight: bold; margin-bottom: 5px;">What we do?</p>
+            <p style="font-size: 0.95em; line-height: 1.4;">
+                With a focus on matching the right pet with the right family, Cuddle Crew makes
+                it easy to adopt love and foster happiness.
+            </p>
+
+            <a href="@Url.Action("Pets", "Adoptpet")"
+               style="display: inline-block; background: orange; color: white; text-decoration: none;
+                      border-radius: 20px; padding: 8px 20px; font-weight: bold;">
+                View pets
+            </a>
+        </div>
+    </div>
 </div>
+

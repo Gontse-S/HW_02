@@ -4,7 +4,7 @@
     ViewBag.Title = "Pets";
 }
 
-<h2 class="text-center">Available Pets</h2>
+<h2 class="text-center">Meet the cuddle crew!</h2>
 
 <link href="~/Content/Animal.css" rel="stylesheet" type="text/css" />
 
@@ -38,7 +38,7 @@
         <!-- Location Dropdown -->
         <div class="col-md-3">
             <label>Location</label>
-            <select name="location" class="form-control">
+            <select name="location" class="form-control" id="locationDropdown">
                 <option value="">-- Select Location --</option>
                 @foreach (var l in ViewBag.Locations as List<string>)
                 {
@@ -68,26 +68,90 @@
                     <img src="@Url.Action("GetPetImage", "Adoptpet", new { id = pet.PetID })" alt="@pet.PetName" />
                 </div>
 
-                <h3>@pet.PetName (@pet.Gender)</h3>
-                <p><strong>Type:</strong> @pet.Type</p>
-                <p><strong>Breed:</strong> @pet.Breed</p>
-                <p><strong>Location:</strong> @pet.Location</p>
-                <p><strong>Age:</strong> @pet.Age years</p>
-                <p><strong>Weight:</strong> @pet.Weight kg</p>
-                <p><strong>Pet Story:</strong> @pet.PetStory</p>
-                <p><strong>Posted By:</strong> @pet.PostedBy</p>
-                <p>
-                    <strong>Status:</strong>
-                    <span style="color:@(pet.Availability == "Available" ? "green" : "red")">
+                <!-- Availability Badge -->
+                <div>
+                    <span class="badge" style="background-color:@(pet.Availability == "Available" ? "#FFD580" : "#F08080"); border-radius: 10px; padding: 5px 10px;">
                         @pet.Availability
                     </span>
+                </div>
+
+                <!-- Pet Name + Gender -->
+                <h3 style="margin-top:10px; font-weight:700;">
+                    @pet.PetName <span style="font-weight:400; font-size:0.9em;">@pet.Gender</span>
+                </h3>
+
+                <!-- Location, Age, Weight -->
+                <p style="margin-bottom:5px;">
+                    <span>📍 @pet.Location</span> &nbsp;
+                    <span>Age @pet.Age</span> &nbsp;
+                    <span>Weight @pet.Weight kg</span>
                 </p>
+
+                <!-- Pet Story -->
+                <div style="text-align:left; margin-top:10px;">
+                    <strong>Pet Story</strong>
+                    <p style="margin:0;">@pet.PetStory</p>
+                </div>
+
+                <!-- View Button -->
                 @if (pet.Availability != "Adopted")
                 {
-                    <a class="btn btn-success" href="@Url.Action("Adoption", "Adoptpet")">View</a>
+                    <a class="btn" style="background-color:#a7d8ff; border:none; border-radius:20px; margin-top:10px;" href="@Url.Action("Adoption", "Adoptpet", new { id = pet.PetID })">
+                        View
+                    </a>
                 }
 
+                <!-- Posted By -->
+                <p style="font-size:0.9em; margin-top:10px;">Posted by @pet.PostedBy</p>
             </div>
         </div>
     }
 </div>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // When Type changes it  update Breeds & Locations
+        $("#typeDropdown").change(function () {
+            var type = $(this).val();
+
+            // Update breeds
+            $.getJSON('@Url.Action("GetBreedsByType", "Adoptpet")',
+                { type: type },
+                function (data) {
+                    var breedDropdown = $("#breedDropdown");
+                    breedDropdown.empty().append('<option value="">-- Select Breed --</option>');
+                    $.each(data, function (i, breed) {
+                        breedDropdown.append('<option value="' + breed + '">' + breed + '</option>');
+                    });
+                });
+
+            // Update locations (when breed is empty, filters by type)
+            $.getJSON('@Url.Action("GetLocations", "Adoptpet")',
+                { type: type, breed: "" },
+                function (data) {
+                    var locationDropdown = $("select[name='location']");
+                    locationDropdown.empty().append('<option value="">-- Select Location --</option>');
+                    $.each(data, function (i, location) {
+                        locationDropdown.append('<option value="' + location + '">' + location + '</option>');
+                    });
+                });
+        });
+
+        // When Breed changes it update Locations
+        $("#breedDropdown").change(function () {
+            var type = $("#typeDropdown").val();
+            var breed = $(this).val();
+
+            $.getJSON('@Url.Action("GetLocations", "Adoptpet")',
+                { type: type, breed: breed },
+                function (data) {
+                    var locationDropdown = $("select[name='location']");
+                    locationDropdown.empty().append('<option value="">-- Select Location --</option>');
+                    $.each(data, function (i, location) {
+                        locationDropdown.append('<option value="' + location + '">' + location + '</option>');
+                    });
+                });
+        });
+    </script>
+}

@@ -1,0 +1,92 @@
+﻿body {
+}
+.bubbly-font {
+    font-family: 'Baloo 2', cursive;
+}
+
+/* Round buttons */
+.btn {
+    border-radius: 50px !important;
+    background-color: rebeccapurple
+}
+
+.btn:hover {
+    
+    background-color:darkblue }
+
+
+
+.postpet-container {
+    max-width: 1200px; /* wider space for the grid */
+    margin: 0 auto; /* center horizontally */
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.form-sections {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; /* User | Pet | Image */
+    gap: 30px;
+    align-items: start;
+    margin-top: 20px;
+    width: 100%; /* take full container width */
+}
+
+.section {
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 250px; /* prevents squashing */
+}
+
+    .section.user-details {
+        justify-self: stretch;
+    }
+
+    .section.pet-details {
+        justify-self: stretch;
+    }
+
+    .section.image-upload {
+        justify-self: stretch;
+        text-align: center;
+    }
+
+
+
+.upload-btn {
+    display: inline-block;
+    background: #eef6ff;
+    color: #333;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.form-actions {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.btn-post {
+    background: #2ecc71;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .form-sections {
+        grid-template-columns: 1fr; /* stack vertically */
+    }
+}
+
+
+
+

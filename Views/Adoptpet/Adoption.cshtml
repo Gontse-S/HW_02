@@ -6,3 +6,82 @@
 
 <h2>Adoption</h2>
 
+<div class="row">
+    <div class="col-md-6">
+        <h2>Hi, I'm @Model.PetName!</h2>
+        <p><em>@Model.PetStory</em></p>
+
+        <p><strong>📍 Location:</strong> @Model.Location</p>
+        <p><strong>🐾 Age:</strong> @Model.Age years</p>
+        <p><strong>⚖️ Weight:</strong> @Model.Weight kg</p>
+        <p><strong>Gender:</strong> @Model.Gender</p>
+
+        <h4 style="color:orange;">My Story</h4>
+        <p>@Model.PetStory</p>
+
+        <h4 style="color:orange;">Your Details</h4>
+        <form method="post" action="@Url.Action("Adopt", "Adoptpet")">
+            <input type="hidden" name="PetID" value="@Model.PetID" />
+            <div class="form-group">
+                <label>Full Name</label>
+                <select id="FullNameDropdown" name="FullName" class="form-control">
+                    <option value="">-- Select User --</option>
+                    @foreach (var u in ViewBag.Users)
+                    {
+                        <option value="@u.FullName">@u.FullName</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <select name="PhoneNumber" class="form-control">
+                    <option value="">-- Select Number --</option>
+                    @foreach (var u in ViewBag.Users)
+                    {
+                        <option value="@u.PhoneNumber">@u.PhoneNumber</option>
+                    }
+                </select>
+            </div>
+
+
+            <button type="submit" class="btn btn-primary mt-3">Adopt Now!</button>
+            <a href="@Url.Action("Pets", "Adoptpet")" class="btn btn-outline-secondary mt-3">← Back to Pets</a>
+        </form>
+    </div>
+
+    <div class="col-md-6 text-center">
+        <img src="@Url.Action("GetPetImage", "Adoptpet", new { id = Model.PetID })"
+             alt="@Model.PetName" class="img-fluid rounded" />
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // when Full Name changes
+            $("#FullNameDropdown").change(function () {
+                var fullName = $(this).val();
+                var phoneDropdown = $("select[name='PhoneNumber']");
+
+                if (fullName) {
+                    $.getJSON('@Url.Action("GetPhoneNumbers", "Adoptpet")',
+                        { fullName: fullName },
+                        function (data) {
+                            phoneDropdown.empty();
+                            phoneDropdown.append($("<option>").val("").text("-- Select Number --"));
+
+                            $.each(data, function (i, phone) {
+                                phoneDropdown.append($("<option>").val(phone).text(phone));
+                            });
+                        });
+                } else {
+                    phoneDropdown.empty();
+                    phoneDropdown.append($("<option>").val("").text("-- Select Number --"));
+                }
+            });
+        });
+    </script>
+}
+

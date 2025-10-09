@@ -150,6 +150,11 @@
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Images\CuddleCrew.png" />
     <Content Include="Content\Images\CuddleCrewF.png" />
+    <Content Include="Content\Images\family 1.jpg" />
+    <Content Include="Content\Images\family 2.jpg" />
+    <Content Include="Content\Images\family3.jpg" />
+    <Content Include="Content\Images\thank you.jpg" />
+    <Content Include="Content\PostedPet.css" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -189,6 +194,7 @@
     <Content Include="Views\Adoptpet\Donations.cshtml" />
     <Content Include="Views\Adoptpet\HomePage.cshtml" />
     <Content Include="Views\Adoptpet\Adoption.cshtml" />
+    <Content Include="Views\Adoptpet\NewUser.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

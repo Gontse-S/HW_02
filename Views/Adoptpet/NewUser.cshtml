@@ -1,0 +1,72 @@
+﻿@model HW_02.Models.Pet
+
+@{
+    ViewBag.Title = "NewUser";
+}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm" style="border-radius: 15px; background-color: #e0f7fa; border: none;">
+                <div class="card-body text-center">
+                    <h2 class="card-title mb-3" style="font-weight:700;">Welcome to Cuddle Crew 💕</h2>
+                    <p>Thank you for joining Cuddle Crew! We look forward to your posts, adoptions, or donations.</p>
+
+                    @using (Html.BeginForm("NewUser", "Adoptpet", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+                    {
+                        <div class="form-group text-start mb-3">
+                            <label for="FullName" class="fw-bold">Full Name</label>
+                            <input type="text" name="fullName" id="fullName" class="form-control" required
+                                   style="border-radius: 10px;" />
+                            <div class="invalid-feedback">
+                                Please enter your full name.
+                            </div>
+                        </div>
+
+                        <div class="form-group text-start mb-3">
+                            <label for="PhoneNumber" class="fw-bold">Phone Number</label>
+                            <input type="text" name="phoneNumber" id="phoneNumber" class="form-control" required
+                                   pattern="^[0-9]{7,15}$" style="border-radius: 10px;"
+                                   title="Please enter a valid phone number (digits only)." />
+                            <div class="invalid-feedback">
+                                Please enter a valid phone number (digits only).
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn mt-4 px-4"
+                                style="background-color: #a7d8ff; border: none; border-radius: 20px;">
+                            Save
+                        </button>
+                    }
+
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-info mt-3">@ViewBag.Message</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    // validation
+    (() => {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+
+    // Allow only numbers in phone input
+    document.getElementById('phoneNumber').addEventListener('input', function () {
+        this.value = this.value.replace(/[^0-9]/g, ''); // remove non-digit characters
+    });
+</script>
